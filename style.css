@@ -1,0 +1,714 @@
+/* Reset e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Telas (screens) */
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Tela de escolha de gênero */
+#gender-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%);
+    padding: 40px 20px;
+}
+
+#gender-screen h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#gender-screen h1 i {
+    color: #e91e63;
+    margin-right: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+.gender-selection h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    color: #444;
+    font-weight: 500;
+}
+
+.gender-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.gender-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 25px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+}
+
+.gender-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+#female-option:hover {
+    border-color: #e91e63;
+}
+
+#male-option:hover {
+    border-color: #2196f3;
+}
+
+#both-option:hover {
+    border-color: #9c27b0;
+}
+
+.icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 3rem;
+    color: white;
+}
+
+.pink {
+    background: linear-gradient(135deg, #e91e63, #f48fb1);
+}
+
+.blue {
+    background: linear-gradient(135deg, #2196f3, #90caf9);
+}
+
+.purple {
+    background: linear-gradient(135deg, #9c27b0, #ce93d8);
+}
+
+.gender-card h3 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.gender-card p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.btn-select {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+
+.btn-select:hover {
+    background: #3d8b40;
+}
+
+.note {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.note i {
+    color: #2196f3;
+    margin-right: 5px;
+}
+
+/* Header da tela principal */
+header {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.logo h1 i {
+    color: #e91e63;
+    margin-right: 10px;
+}
+
+#user-choice-display {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #e91e63;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #e91e63;
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.btn-change-gender {
+    background: transparent;
+    border: 2px solid #4CAF50;
+    color: #4CAF50;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-change-gender:hover {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-change-gender i {
+    margin-right: 8px;
+}
+
+/* Seções de conteúdo */
+.content-section {
+    display: none;
+    padding: 40px 0;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.section-header h2 i {
+    margin-right: 15px;
+}
+
+.section-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Cards de campanha */
+.campaign-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.campaign-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 450px;
+    padding: 35px 30px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pink-bg {
+    background: linear-gradient(135deg, #e91e63, #f06292);
+}
+
+.blue-bg {
+    background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.campaign-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.campaign-card h3 i {
+    margin-right: 15px;
+}
+
+.campaign-card p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.btn-info {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.btn-info:hover {
+    background: white;
+    color: #333;
+}
+
+/* Informações rápidas */
+.quick-info {
+    background: white;
+    border-radius: 15px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+}
+
+.quick-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    color: #333;
+    text-align: center;
+}
+
+.quick-info h3 i {
+    color: #4CAF50;
+    margin-right: 10px;
+}
+
+.info-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.info-btn {
+    flex: 1;
+    min-width: 220px;
+    background: #f5f5f5;
+    border: none;
+    padding: 20px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    font-size: 1rem;
+    color: #333;
+}
+
+.info-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-5px);
+}
+
+.info-btn i {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #2196f3;
+}
+
+/* Cards de dicas */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tip-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.tip-card:hover {
+    transform: translateY(-8px);
+}
+
+.tip-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e3f2fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: #2196f3;
+}
+
+.tip-card h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.tip-card p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.btn-small {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-small:hover {
+    background: #3d8b40;
+}
+
+/* Conteúdo de exames */
+.exam-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.exam-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.exam-card h3 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.exam-card h3 i {
+    margin-right: 10px;
+}
+
+.exam-card p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+/* Tecnologia */
+.tech-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tech-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+}
+
+.tech-card h4 {
+    color: #333;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.tech-card h4 i {
+    margin-right: 10px;
+    color: #e91e63;
+}
+
+.tech-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Seção sobre */
+.about-content {
+    background: white;
+    border-radius: 15px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.about-content > p {
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.credits, .sources {
+    margin-bottom: 40px;
+}
+
+.credits h3, .sources h3 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.4rem;
+}
+
+.credits h3 i, .sources h3 i {
+    margin-right: 10px;
+}
+
+.credits ul, .sources ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.credits li, .sources li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.credits li::before, .sources li::before {
+    content: '•';
+    color: #e91e63;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -3px;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 15px;
+}
+
+/* Pop-ups/Modais */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: white;
+    border-radius: 15px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: popupFade 0.3s;
+}
+
+@keyframes popupFade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.popup-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #666;
+    z-index: 10;
+}
+
+.popup-close:hover {
+    color: #e91e63;
+}
+
+#popup-body {
+    padding: 40px;
+}
+
+.popup-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.popup-text {
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.popup-list {
+    padding-left: 25px;
+    margin-bottom: 25px;
+}
+
+.popup-list li {
+    margin-bottom: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .gender-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gender-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    #gender-screen h1 {
+        font-size: 2.2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .campaign-card, .exam-card {
+        min-width: 100%;
+    }
+    
+    .info-btn {
+        min-width: 100%;
+    }
+}

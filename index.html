@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscientização - Outubro Rosa & Novembro Azul</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela Inicial - Escolha de Gênero -->
+    <section id="gender-screen" class="screen active">
+        <div class="container">
+            <h1><i class="fas fa-heartbeat"></i> Viva sua Profissão</h1>
+            <p class="subtitle">Conscientização sobre Outubro Rosa e Novembro Azul</p>
+            
+            <div class="gender-selection">
+                <h2>Para começarmos, selecione o conteúdo mais relevante para você:</h2>
+                
+                <div class="gender-options">
+                    <div class="gender-card" id="female-option">
+                        <div class="icon-circle pink">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h3>Conteúdo Feminino</h3>
+                        <p>Foco em prevenção do câncer de mama e saúde da mulher</p>
+                        <button class="btn-select" onclick="selectGender('feminino')">Selecionar</button>
+                    </div>
+                    
+                    <div class="gender-card" id="male-option">
+                        <div class="icon-circle blue">
+                            <i class="fas fa-male"></i>
+                        </div>
+                        <h3>Conteúdo Masculino</h3>
+                        <p>Foco em prevenção do câncer de próstata e saúde do homem</p>
+                        <button class="btn-select" onclick="selectGender('masculino')">Selecionar</button>
+                    </div>
+                    
+                    <div class="gender-card" id="both-option">
+                        <div class="icon-circle purple">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Ambos os Conteúdos</h3>
+                        <p>Ver todas as informações sobre as duas campanhas</p>
+                        <button class="btn-select" onclick="selectGender('ambos')">Selecionar</button>
+                    </div>
+                </div>
+                
+                <p class="note"><i class="fas fa-info-circle"></i> Esta escolha apenas personaliza a experiência. Todas as informações estarão disponíveis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tela Principal - Cartilha -->
+    <section id="main-screen" class="screen">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-ribbon"></i> ConscientizaSA</h1>
+                    <span id="user-choice-display"></span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">Início</a></li>
+                        <li><a href="#" onclick="showSection('prevention')">Prevenção</a></li>
+                        <li><a href="#" onclick="showSection('exams')">Autoexame</a></li>
+                        <li><a href="#" onclick="showSection('technology')">Tecnologia</a></li>
+                        <li><a href="#" onclick="showSection('about')">Sobre</a></li>
+                    </ul>
+                </nav>
+                <button class="btn-change-gender" onclick="changeGender()">
+                    <i class="fas fa-sync-alt"></i> Alterar Conteúdo
+                </button>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Seção Home -->
+            <section id="home" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-home"></i> Bem-vindo à Cartilha Digital</h2>
+                    <p>Informações confiáveis sobre prevenção e cuidados com a saúde</p>
+                </div>
+                
+                <div class="campaign-cards">
+                    <div class="campaign-card pink-bg">
+                        <h3><i class="fas fa-ribbon"></i> Outubro Rosa</h3>
+                        <p>Campanha de conscientização sobre o câncer de mama.</p>
+                        <button class="btn-info" onclick="openPopup('outubro-rosa')">Saiba mais</button>
+                    </div>
+                    
+                    <div class="campaign-card blue-bg">
+                        <h3><i class="fas fa-ribbon"></i> Novembro Azul</h3>
+                        <p>Campanha de conscientização sobre o câncer de próstata.</p>
+                        <button class="btn-info" onclick="openPopup('novembro-azul')">Saiba mais</button>
+                    </div>
+                </div>
+                
+                <div class="quick-info">
+                    <h3><i class="fas fa-lightbulb"></i> Informações Rápidas</h3>
+                    <div class="info-buttons">
+                        <button class="info-btn" onclick="openPopup('prevencao-rapida')">
+                            <i class="fas fa-shield-alt"></i> Dicas de Prevenção
+                        </button>
+                        <button class="info-btn" onclick="openPopup('sinais-alerta')">
+                            <i class="fas fa-exclamation-triangle"></i> Sinais de Alerta
+                        </button>
+                        <button class="info-btn" onclick="openPopup('procure-medico')">
+                            <i class="fas fa-user-md"></i> Quando Procurar um Médico
+                        </button>
+                        <button class="info-btn" onclick="openPopup('tecnologia-saude')">
+                            <i class="fas fa-mobile-alt"></i> Tecnologia e Saúde
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Prevenção -->
+            <section id="prevention" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shield-alt"></i> Prevenção e Hábitos Saudáveis</h2>
+                    <p>Medidas que ajudam a reduzir os riscos de câncer</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h4>Alimentação Balanceada</h4>
+                        <p>Consuma frutas, verduras e legumes regularmente.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h4>Atividade Física</h4>
+                        <p>Pratique pelo menos 30 minutos de exercícios diários.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <h4>Evite Álcool e Tabaco</h4>
+                        <p>Reduza ou elimine o consumo de bebidas alcoólicas e não fume.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h4>Proteção Solar</h4>
+                        <p>Use protetor solar diariamente para prevenir câncer de pele.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <h4>Controle de Peso</h4>
+                        <p>Mantenha um peso saudável para reduzir riscos.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h4>Check-ups Regulares</h4>
+                        <p>Faça exames preventivos com a frequência recomendada.</p>
+                        <button class="btn-small" onclick="openPopup('exames-frequencia')">Ver frequência</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Autoexame -->
+            <section id="exams" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-hand-holding-heart"></i> Autoexame e Sinais de Alerta</h2>
+                    <p>Aprenda a identificar possíveis sinais e quando procurar ajuda</p>
+                </div>
+                
+                <div class="exam-content">
+                    <div class="exam-card">
+                        <h3><i class="fas fa-female"></i> Autoexame das Mamas</h3>
+                        <p>O autoexame deve ser feito mensalmente, 7 dias após o início da menstruação.</p>
+                        <button class="btn-info" onclick="openPopup('autoexame-mamas')">Ver passo a passo</button>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3><i class="fas fa-male"></i> Sinais do Câncer de Próstata</h3>
+                        <p>Fique atento a sintomas como dificuldade para urinar, dor óssea e sangue na urina.</p>
+                        <button class="btn-info" onclick="openPopup('sinais-prostata')">Ver todos os sinais</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Tecnologia -->
+            <section id="technology" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-laptop-medical"></i> Tecnologia a Favor da Saúde</h2>
+                    <p>Como a TI está transformando a prevenção e o diagnóstico</p>
+                </div>
+                
+                <div class="tech-items">
+                    <div class="tech-card">
+                        <h4><i class="fas fa-robot"></i> Inteligência Artificial</h4>
+                        <p>IA que ajuda na detecção precoce de câncer em mamografias e exames de imagem.</p>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h4><i class="fas fa-mobile-alt"></i> Aplicativos de Monitoramento</h4>
+                        <p>Apps que lembram da realização de exames e armazenam histórico médico.</p>
+                        <button class="btn-small" onclick="openPopup('apps-recomendados')">Ver apps</button>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h4><i class="fas fa-video"></i> Telemedicina</h4>
+                        <p>Consultas online facilitam o acesso a especialistas, especialmente em cidades menores.</p>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h4><i class="fas fa-database"></i> Prontuários Eletrônicos</h4>
+                        <p>Sistemas que centralizam informações do paciente, agilizando diagnósticos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Sobre -->
+            <section id="about" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-info-circle"></i> Sobre este Projeto</h2>
+                    <p>Trabalho desenvolvido para a disciplina "Viva sua Profissão"</p>
+                </div>
+                
+                <div class="about-content">
+                    <p>Este site foi desenvolvido para conscientizar sobre a importância da prevenção e diagnóstico precoce do câncer de mama e de próstata.</p>
+                    
+                    <div class="credits">
+                        <h3><i class="fas fa-users"></i> Desenvolvido por:</h3>
+                        <ul id="team-members">
+                            <!-- Adicione os nomes da sua equipe aqui -->
+                            <li>Seu Nome (Front-end Developer)</li>
+                            <li>Colega 2 (Content Researcher)</li>
+                            <li>Colega 3 (Designer)</li>
+                            <li>Colega 4 (QA Tester)</li>
+                            <!-- Adicione mais conforme necessário -->
+                        </ul>
+                    </div>
+                    
+                    <div class="sources">
+                        <h3><i class="fas fa-book"></i> Fontes Confiáveis:</h3>
+                        <ul>
+                            <li>Instituto Nacional de Câncer (INCA)</li>
+                            <li>Ministério da Saúde</li>
+                            <li>Sociedade Brasileira de Mastologia</li>
+                            <li>Sociedade Brasileira de Urologia</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>© 2023 - ConscientizaSA | Trabalho Acadêmico | <span id="current-year"></span></p>
+                <p class="disclaimer">Informações educativas. Consulte sempre um profissional de saúde.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Pop-ups/Modais -->
+    <div id="popup-overlay" class="popup-overlay" onclick="closePopup()">
+        <div class="popup-content" onclick="event.stopPropagation()">
+            <button class="popup-close" onclick="closePopup()">&times;</button>
+            <div id="popup-body">
+                <!-- Conteúdo dos pop-ups será injetado aqui via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
